@@ -124,7 +124,7 @@ export default function MPTIPage() {
           )}
           {showOfflineBanner && (
             <div className={`verification-banner ${alert_classes.banner}`} style={{ display: 'flex', gap: 8 }}>
-              <WarningIcon /> You are offline. To do most things, you need to be connected to the internet. <Link to="/i/connecttest" className="link">Diagnose...</Link>
+              <WarningIcon /> You are offline. To do most things, you need to be connected to the internet.
             </div>
           )}
         </>,

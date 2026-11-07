@@ -76,9 +76,6 @@ export default function OnboardingPage() {
             constituted by your initial account registration
           </li>
           <li>
-            MyPWAIndia is open source here: <a href="https://github.com/exerinity/mypwaindia" target="_blank" rel="noreferrer">exerinity/mypwaindia</a>
-          </li>
-          <li>
             <a href="https://discord.com/invite/A4ZKY4JGCy" target="_blank" rel="noreferrer">Please submit any feedback, bugs, issues, or general inquiries in the Discord server</a>
           </li>
           <li>

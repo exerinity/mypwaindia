@@ -38,7 +38,7 @@ export class ChunkErrorBoundary extends Component<Props, State> {
           </div>
           <hr style={{ border: 'none', borderTop: '1px solid #2a2a2a', margin: '20px 0 16px' }} />
           <p style={{ color: '#aaa', fontSize: '0.78rem', margin: 0 }}>
-            Try reloading with CTRL+Shift+R. If you see this more than twice, please clear the data for this website in your browser (or site) settings, or <a href="https://github.com/exerinity/mypwaindia/issues/new">create an issue</a>.
+            Try reloading with CTRL+Shift+R. If you see this more than twice, please clear the data for this website in your browser (or site) settings
           </p>
         </div>
       </div>

@@ -29,7 +29,5 @@ export const CATEGORIES: Category[] = [
   { id: 'sessions', label: 'List of sessions', desc: 'View and manage active login sessions', authRequired: true, to: '/i/sessions' },
   { id: 'logout', label: 'Log out', desc: 'Log out of MyPWAIndia', authRequired: true, to: '/logout' },
   { id: 'toys', label: 'Toys', desc: 'Poke around with UI components', to: '/i/debug' },
-  { id: 'download', label: 'Download the app', desc: "Download the MyPayIndia app. It's free." },
-  { id: 'account', label: 'Account management', desc: 'Manage your account on MyPayIndia.com', href: 'https://mypayindia.com/account/settings' },
-  { id: 'mypayindia', label: 'MyPayIndia.com', desc: 'Visit the main website', href: 'https://mypayindia.com' },
+  { id: 'account', label: 'Manage account', desc: 'Manage your account on MyPayIndia.com', href: 'https://mypayindia.com/account/settings' },
 ];

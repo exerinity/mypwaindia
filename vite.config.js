@@ -61,7 +61,7 @@ function script_file_name(chunk) {
 
 export default defineConfig({
   plugins: [
-    stylex.vite({ classNamePrefix: 'r-' }),
+    stylex.vite({ classNamePrefix: 'mpi-' }),
     react(),
     umami(),
     minify_css_assets(),
@@ -89,7 +89,6 @@ export default defineConfig({
         display_override: ['standalone', 'minimal-ui'],
         scope: '/',
         start_url: '/dash',
-        id: 'com.exerinity.mpi',
         icons: [
           { src: '/i/mypayindia-bg.png', sizes: '1024x1024', type: 'image/png', purpose: 'any' },
           { src: '/i/mypayindia-bg.png', sizes: '1024x1024', type: 'image/png', purpose: 'maskable' }

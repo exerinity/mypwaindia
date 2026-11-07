@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="en">
-<!--
-    https://github.com/exerinity/mypwaindia
--->
 
 <head>
   <script>
-    window.__t0 = performance.now(); // tracking the load times
+    window.__t0 = performance.now();
   </script>
   <meta charset="UTF-8" />
   <link rel="icon" type="image/png" href="/i/mypayindia-bg.webp" />
@@ -14,8 +11,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#121212" />
   <title>MyPayIndia</title>
-  <meta name="description" content="MyPayIndia responsive web app" /> <!-- i should really come up with a more interesting description -->
-  <meta name="author" content="exerinity.com" /> <!-- even though mypayindia is a group project, mypwaindia is 100% my work, soo -->
+  <meta name="description" content="MyPayIndia responsive web app" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mypayindia.sbs" />
   <meta property="og:title" content="MyPayIndia" />
@@ -30,7 +26,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MyPayIndia" />
   <script>
-    /* theme bootstrapper to mitigate flashbangs */
     try {
       var document_element = document.documentElement;
       var settings = JSON.parse(localStorage.getItem('mpi_settings') || '{}');
@@ -41,10 +36,9 @@
       document_element.style.setProperty('--splash-bg', background_color);
       document_element.style.background = background_color;
       document.querySelector('meta[name=theme-color]').setAttribute('content', background_color);
-    } catch (error) { /* Fuck #unfuck */ }
+    } catch (error) { null; }
   </script>
   <style>
-    /* quick inline styles */
     :root {
       --brand: #d03505;
       --brand-dark: #b22d04;
@@ -56,7 +50,6 @@
       --pill-bg: #232323
     }
 
-    /* the splash screen which in most circumstances only exists for 500 milliseconds */
     #splash {
       position: fixed;
       inset: 0;
@@ -79,7 +72,6 @@
       pointer-events: none
     }
 
-    /* react root */
     #react-root {
       opacity: 0;
       transition: opacity .55s ease .1s
@@ -89,7 +81,6 @@
       opacity: 1
     }
 
-    /* fade in */
     @keyframes sli {
       from {
         opacity: 0;
@@ -102,7 +93,6 @@
       }
     }
 
-    /* out */
     @keyframes slo {
       from {
         opacity: 1;
@@ -129,7 +119,6 @@
       }
     }
 
-    /* hints down the bottom */
     #splash-hint {
       color: #666
     }
@@ -179,7 +168,6 @@
   </style>
   <noscript>
     <style>
-      /* splash screen is pretty useless without javascript, so hide it */
       #splash {
         display: none
       }
@@ -188,7 +176,7 @@
 </head>
 
 <body>
-  <noscript> <!-- even more styling and detail for something nobody will see -->
+  <noscript>
     <div
       style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;background:#121212;font-family:system-ui,-apple-system,sans-serif;">
       <div
@@ -220,8 +208,9 @@
   <div id="react-root"></div>
   <div id="splash">
     <img class="splash-logo" src="/i/mypayindia-full.webp" alt="MyPayIndia" width="141" height="52" draggable="false" />
-    <p id="splash-hint">Stuck loading?<br><a href="/">Reload app</a> (<a href="/?cachebust=676767">cachebust</a>) - <a href="https://mypayindia.com">Go to
-        MyPayIndia.com</a> (<a href="https://mypayindia.com/fuckingbasic">basic</a>) - <a href="https://github.com/exerinity/mypwaindia/issues/new">Create an issue</a></p>
+    <p id="splash-hint">Stuck loading?<br><a href="/">Reload app</a> (<a href="/?cachebust=676767">cachebust</a>) - <a
+        href="https://mypayindia.com">Go to
+        MyPayIndia.com</a> (<a href="https://mypayindia.com/fuckingbasic">basic</a>)
   </div>
   <script type="module" src="/src/main.jsx"></script>
 </body>
