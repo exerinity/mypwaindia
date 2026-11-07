@@ -38,7 +38,6 @@ const ReleaseNotesPage = lazy(() => import('./pages/information/release_notes.ts
 const AcknowledgementsPage = lazy(() => import('./pages/information/acknowledgements.tsx'));
 const HowPwaPage = lazy(() => import('./pages/information/how_pwa.tsx'));
 const OpsecPage = lazy(() => import('./pages/pwa/opsec.tsx'));
-const ConnectionPage = lazy(() => import('./flow/pages/connection.tsx'));
 const ThemeApplyPage = lazy(() => import('./flow/pages/theme_apply.tsx'));
 const SettingsApplyPage = lazy(() => import('./flow/pages/settings_apply.tsx'));
 const NotFoundPage = lazy(() => import('./pages/pwa/not_found.tsx'));
@@ -152,7 +151,6 @@ export default function App() {
           <Route path="/i/acknowledgements" element={<AcknowledgementsPage />} />
           <Route path="/i/how_pwa" element={<HowPwaPage />} />
           <Route path="/opsec" element={<OpsecPage />} />
-          <Route path="/i/connecttest" element={<ConnectionPage />} />
           <Route path="/i/theme" element={<ThemeApplyPage />} />
           <Route path="/i/sharedsett" element={<SettingsApplyPage />} />
           <Route path="/theme" element={<SearchRedirect to="/i/theme" />} />
