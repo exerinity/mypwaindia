@@ -141,8 +141,8 @@ export const DEFAULT_SETTINGS: Settings = {
   customTheme: {},
   swEnabled: false,
   rememberInfo: true,
-  cliDrawer: false,
-  agentDrawer: false,
+  cliDrawer: true,
+  agentDrawer: true,
   copyLinkOnCreate: true,
 };
 
