@@ -353,7 +353,7 @@ function WeatherCard({ card, summary }: { card: WeatherAgentCard; summary?: stri
       <div className={`agent-weather-summary ${agent_classes.weather_summary}`}>
         {conversationalSummary}
       </div>
-      <article className={`agent-data-card ${agent_classes.data_card} agent-weather-card ${agent_classes.weather_card}`}>
+      <article className={`agent-weather-card ${agent_classes.weather_card}`}>
         <div className={`agent-weather-current ${agent_classes.weather_current}`}>
           <div className={`agent-weather-icon ${agent_classes.weather_icon}`} aria-hidden="true">
             {weatherEmoji(card.icon, card.label)}
@@ -364,9 +364,9 @@ function WeatherCard({ card, summary }: { card: WeatherAgentCard; summary?: stri
           </div>
         </div>
         <div className={`agent-weather-details ${agent_classes.weather_details}`}>
-          <span className={agent_classes.weather_detail}><span aria-hidden="true">🌡️</span> Feels like {temperatureLabel(card.feels_like)}</span>
-          <span className={agent_classes.weather_detail}><span aria-hidden="true">💧</span> {weatherValue(card.humidity, '%')} humidity</span>
-          {wind && <span className={agent_classes.weather_detail}><span aria-hidden="true">💨</span> {wind} wind</span>}
+          <span className={agent_classes.weather_detail} title={`Feels like ${temperatureLabel(card.feels_like)}`}><span aria-hidden="true">🌡️</span> Feels {temperatureLabel(card.feels_like)}</span>
+          <span className={agent_classes.weather_detail} title={`${weatherValue(card.humidity, '%')} humidity`}><span aria-hidden="true">💧</span> {weatherValue(card.humidity, '%')} humidity</span>
+          {wind && <span className={agent_classes.weather_detail} title={`${wind} wind`}><span aria-hidden="true">💨</span> {wind}</span>}
         </div>
         {!!card.days?.length && (
           <div className={`agent-weather-forecast ${agent_classes.weather_forecast}`} aria-label={`Five-day forecast for ${card.place}`}>
