@@ -42,9 +42,9 @@ const THX = [
 
 const INSPIRATIONS = [
   {
-    name: 'Twitter',
-    url: 'https://twitter.com',
-    idea: 'Settings (v2) layout idea, and routing scheme (/i/flow, etc), tab title ("This / MyPayIndia" "That / Twitter")',
+    name: 'Twitter/X',
+    url: 'https://x.com',
+    idea: 'Subsystems and vague layout inspiration',
   },
   {
     name: 'The main website',
