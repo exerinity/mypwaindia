@@ -104,7 +104,7 @@ function OrderDetails({ order, auth, username, on_change }: { order: ShopOrder; 
     </form>}
     {actions.cancel && <div className={`btn-row ${button_classes.row} ${utility_classes.row}`}><button disabled={busy} onClick={() => set_confirm('cancel')}>Cancel purchase for full refund</button></div>}
     {order.status === 'fulfilled' && (order.side === 'buyer' || (!order.side && order.buyer?.toLowerCase() === username.toLowerCase())) && <PurchaseReview order={order} auth={auth} />}
-    <OrderMessages id={order.id} auth={auth} />
+    <OrderMessages id={order.id} auth={auth} username={username} />
     <ConfirmModal open={confirm !== null} onClose={() => set_confirm(null)} onConfirm={() => { if (confirm) act(confirm); }}
       title={confirm === 'refund' ? 'Refund order' : 'Cancel purchase'} confirmLabel={confirm === 'refund' ? 'Refund' : 'Cancel purchase'}
       message={confirm === 'refund' ? 'Return the payment to the buyer and restore the stock?' : 'Cancel this purchase under review and return the payment to your balance?'} />

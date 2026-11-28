@@ -40,6 +40,24 @@ const styles = stylex.create({
   discover_card_bio: { marginTop: '6px', color: 'var(--muted)', fontSize: '0.9rem', lineHeight: 1.4, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' },
   discover_card_meta: { display: 'flex', alignItems: 'center', gap: '14px', marginTop: '10px', color: 'var(--muted)', fontSize: '0.8rem', flexWrap: 'wrap' },
   discover_card_meta_item: { display: 'inline-flex', alignItems: 'center', gap: '4px' },
+  order_messages_list: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '12px',
+    marginTop: '12px',
+    marginBottom: '12px',
+  },
+  order_message_author: {
+    fontSize: '0.78rem',
+    fontWeight: 600,
+    color: 'var(--fg)',
+    lineHeight: 1.2,
+  },
+  order_message_time_user: {
+    fontSize: '0.72rem',
+    lineHeight: 1.2,
+    color: 'color-mix(in srgb, var(--brand-text) 72%, transparent)',
+  },
 });
 
 export const profile_classes = {
@@ -76,4 +94,7 @@ export const profile_classes = {
   discover_card_bio: stylex.props(styles.discover_card_bio).className,
   discover_card_meta: stylex.props(styles.discover_card_meta).className,
   discover_card_meta_item: stylex.props(styles.discover_card_meta_item).className,
+  order_messages_list: stylex.props(styles.order_messages_list).className,
+  order_message_author: stylex.props(styles.order_message_author).className,
+  order_message_time_user: stylex.props(styles.order_message_time_user).className,
 };
