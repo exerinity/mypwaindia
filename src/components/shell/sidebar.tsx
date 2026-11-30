@@ -22,15 +22,26 @@ import {
   ExternalIcon,
   TerminalIcon,
   ChevronDown,
-  ShareIcon,
-  MDIcon,
   AgentIcon,
   ProfilesIcon,
 } from '../ui/icons.tsx';
 
 const Logo = lazy(() => import('../ui/logo.tsx').then((m) => ({ default: m.Logo })));
 
-interface NavItem { to?: string; href?: string; label: string; loggedOutLabel?: string; end?: boolean; icon: ComponentType<{ size?: number }>; external?: boolean; requireAuth?: boolean; loggedOutOnly?: boolean; own_profile?: boolean }
+interface NavItem {
+  to?: string;
+  href?: string;
+  label: string;
+  loggedOutLabel?: string;
+  end?: boolean;
+  icon?: ComponentType<{ size?: number }>;
+  iconSrc?: string;
+  iconSize?: number;
+  external?: boolean;
+  requireAuth?: boolean;
+  loggedOutOnly?: boolean;
+  own_profile?: boolean;
+}
 interface NavGroup { title: string; items: NavItem[]; defaultTitle?: string; loggedOutTitle?: string }
 
 const NAV_GROUPS: NavGroup[] = [
@@ -71,8 +82,8 @@ const NAV_GROUPS: NavGroup[] = [
   {
     title: 'More from MyPayIndia',
     items: [
-      { href: 'https://share.mypayindia.com', label: 'MyShareIndia', icon: ShareIcon, loggedOutOnly: true, external: true },
-      { href: 'https://drive.mypayindia.com', label: 'MyDriveIndia', icon: MDIcon, loggedOutOnly: true, external: true },
+      { href: 'https://share.mypayindia.com', label: 'MyShareIndia', iconSrc: '/i/myshareindia.webp', iconSize: 32, loggedOutOnly: true, external: true },
+      { href: 'https://drive.mypayindia.com', label: 'MyDriveIndia', iconSrc: '/i/mydriveindia.webp', iconSize: 32, loggedOutOnly: true, external: true },
     ]
   },
   {
@@ -147,7 +158,18 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                 {visibleItems.map((item) => {
                   const Icon = item.icon;
                   const label = !active && item.loggedOutLabel ? item.loggedOutLabel : item.label;
-                  const iconNode = Icon && <Icon />;
+                  const iconNode = item.iconSrc ? (
+                    <img
+                      src={item.iconSrc}
+                      alt=""
+                      width={item.iconSize ?? 18}
+                      height={item.iconSize ?? 18}
+                      aria-hidden
+                      style={{ display: 'block', objectFit: 'contain' }}
+                    />
+                  ) : Icon ? (
+                    <Icon />
+                  ) : null;
                   const target = item.own_profile && active ? profile_path(active.username) : item.to!;
                   if (item.external) {
                     return (
