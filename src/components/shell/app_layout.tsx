@@ -152,6 +152,25 @@ export function AppLayout() {
     };
   }, []);
 
+  const backgroundPathname = (location.state as { backgroundLocation?: { pathname?: string } } | null)
+    ?.backgroundLocation?.pathname;
+  const onCliPage = location.pathname === '/i/command' || location.pathname.startsWith('/i/command/');
+  const onAgentPage = location.pathname === '/i/agent'
+    || location.pathname.startsWith('/i/agent/')
+    || backgroundPathname === '/i/agent'
+    || Boolean(backgroundPathname?.startsWith('/i/agent/'));
+  const showCliLauncher = settings.cliDrawer && !onCliPage;
+  const showAgentLauncher = settings.agentDrawer && Boolean(active) && !onAgentPage;
+  const drawerDockCount = Number(showCliLauncher) + Number(showAgentLauncher);
+
+  useEffect(() => {
+    const inset = drawerDockCount === 0 ? '0px' : drawerDockCount === 2 ? '84px' : '74px';
+    document.documentElement.style.setProperty('--mpi-drawer-dock-inset', inset);
+    return () => {
+      document.documentElement.style.removeProperty('--mpi-drawer-dock-inset');
+    };
+  }, [drawerDockCount]);
+
   const isAgentPage = location.pathname === '/i/agent';
   const isSettingsPage = location.pathname.startsWith('/settings/');
   const useConstrainedViewport = isSettingsPage || isAgentPage;

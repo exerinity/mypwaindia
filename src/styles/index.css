@@ -480,6 +480,7 @@ button.ghost:hover,
   --mpi-tp-w: 384px;
   --mpi-tp-inset: 0px;
   --mpi-tp-ease: 260ms cubic-bezier(0.32, 0.72, 0, 1);
+  --mpi-drawer-dock-inset: 0px;
 }
 
 :root[data-theme-panel='open'] {
