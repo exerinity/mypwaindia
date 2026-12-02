@@ -10,7 +10,16 @@ export type Release = {
   disclaimer?: string | React.ReactElement;
 };
 
-export const RELEASES: Release[] = [{
+export const RELEASES: Release[] = [
+  {
+    version: '28',
+    importance: 1,
+    date: '3 Dec 2026',
+    notes: [
+      <>Overhaul the <Link to="/account/profile">profile editor</Link></>
+    ]
+  },
+  {
     version: '27',
     importance: 2,
     date: '2 Oct 2026',
