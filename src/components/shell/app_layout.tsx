@@ -152,9 +152,13 @@ export function AppLayout() {
     };
   }, []);
 
+  const isAgentPage = location.pathname === '/i/agent';
+  const isSettingsPage = location.pathname.startsWith('/settings/');
+  const useConstrainedViewport = isSettingsPage || isAgentPage;
+
   return (
     <>
-    <div className={`${location.pathname.startsWith('/settings/') ? shell_classes.mpi_shell_settings : shell_classes.mpi_shell}`}>
+    <div className={`${useConstrainedViewport ? shell_classes.mpi_shell_settings : shell_classes.mpi_shell}`}>
       {settings.swEnabled && (
         <ServiceWorkerUpdater autoUpdate={settings.autoUpdate} toast={toast} syncLastVersion={syncLastVersion} />
       )}
@@ -199,12 +203,12 @@ export function AppLayout() {
           </div>
         </Suspense>
       </div>
-      <div className={`mpi-body ${location.pathname.startsWith('/settings/') ? layout_classes.body_settings : layout_classes.body}`}>
+      <div className={`mpi-body ${useConstrainedViewport ? layout_classes.body_settings : layout_classes.body}`}>
         <Suspense fallback={<SidebarSkeleton />}>
           <Sidebar open={open} onClose={() => setOpen(false)} />
         </Suspense>
-        <main className={`mpi-main ${location.pathname.startsWith('/settings/') ? layout_classes.main_settings : layout_classes.main}${location.pathname === '/i/agent' ? ` ${agent_classes.layout_container}` : ''}`}>
-          <div className={`mpi-wrap ${location.pathname.startsWith('/settings/') ? layout_classes.wrap_settings : layout_classes.wrap}${location.pathname === '/i/agent' ? ` ${agent_classes.layout_container}` : ''}`}>
+        <main className={`mpi-main ${isSettingsPage ? layout_classes.main_settings : layout_classes.main}${isAgentPage ? ` ${agent_classes.layout_main}` : ''}`}>
+          <div className={`mpi-wrap ${isSettingsPage ? layout_classes.wrap_settings : layout_classes.wrap}${isAgentPage ? ` ${agent_classes.layout_wrap}` : ''}`}>
             <Suspense fallback={
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12, paddingTop: 4 }}>
                 <span className={`skeleton ${animation_classes.skeleton}`} style={{ height: 28, width: '38%', borderRadius: 6 }} />

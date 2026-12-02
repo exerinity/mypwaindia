@@ -775,7 +775,7 @@ export function AgentChat({
         : `${agentName} is thinking...`;
 
   return (
-    <div className={`agent-page ${isDrawer ? `agent-page--drawer ${agent_classes.page_drawer}` : agent_classes.page}`}>
+    <div className={`agent-page ${isDrawer ? `agent-page--drawer ${agent_classes.page_drawer}` : `${agent_classes.page} ${agent_classes.page_route}`}`}>
       {!isDrawer && (
         <header className={`agent-page-header ${agent_classes.page_header}`}>
           <div className={`agent-identity ${agent_classes.identity}`}>
