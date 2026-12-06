@@ -8,6 +8,7 @@ import { useToast } from '../../context/toast_ctx.tsx';
 import { useGlobalData } from '../../context/global_data_ctx.tsx';
 import { Link, useLocation } from 'react-router-dom';
 import { usePageTitle } from '../../hooks/page_title.js';
+import { useMouseDragMenu } from '../../hooks/mouse_drag_menu.js';
 import {
   confirmAgentAction,
   declineAgentAction,
@@ -544,13 +545,25 @@ export function AgentChat({
   const lastResetRequest = useRef(resetRequest);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const suggestionMenuRef = useRef<HTMLDivElement>(null);
   const suggestionTriggerRef = useRef<HTMLButtonElement>(null);
   const characterCountId = useId();
   const suggestionMenuId = useId();
   const accountKey = active ? `${active.id}:${active.env}:${active.token}` : '';
   const accountKeyRef = useRef(accountKey);
   accountKeyRef.current = accountKey;
+  const {
+    menuRef: suggestionMenuRef,
+    onTriggerMouseDown: onSuggestionTriggerMouseDown,
+    onTriggerClick: onSuggestionTriggerClick,
+  } = useMouseDragMenu({
+    open: suggestionsOpen,
+    setOpen: setSuggestionsOpen,
+    itemSelector: '.agent-suggestion-option',
+    onSelect: (item) => {
+      const suggestion = item.dataset.suggestion;
+      if (suggestion) void send(suggestion);
+    },
+  });
 
   const loadConversation = useCallback(async () => {
     if (!active) return;
@@ -899,7 +912,8 @@ export function AgentChat({
                   ref={suggestionTriggerRef}
                   type="button"
                   className={`agent-suggestion-trigger ${agent_classes.suggestion_trigger} secondary`}
-                  onClick={() => setSuggestionsOpen((open) => !open)}
+                  onMouseDown={onSuggestionTriggerMouseDown}
+                  onClick={onSuggestionTriggerClick}
                   disabled={composerDisabled}
                   aria-label={suggestionsOpen ? 'Hide suggested messages' : 'Show suggested messages'}
                   aria-haspopup="menu"
@@ -937,6 +951,7 @@ export function AgentChat({
                         type="button"
                         role="menuitem"
                         className={`agent-suggestion-option ${agent_classes.suggestion_option}`}
+                        data-suggestion={suggestion}
                         onClick={() => {
                           setSuggestionsOpen(false);
                           void send(suggestion);

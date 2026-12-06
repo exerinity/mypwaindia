@@ -7,10 +7,10 @@ import { useAuth } from '../../context/auth_ctx.tsx';
 import { useSettings } from '../../context/settings_ctx.tsx';
 import { ChevronDown, CloseIcon, CheckIcon, PlusIcon, ExternalIcon, LogoutIcon } from '../ui/icons.tsx';
 import { useLazyModule } from '../../hooks/lazy_module.ts';
+import { useMouseDragMenu } from '../../hooks/mouse_drag_menu.js';
 import { lazy, Suspense } from 'react';
 
 const ConfirmModal = lazy(() => import('../ui/confirm_modal.tsx').then((m) => ({ default: m.ConfirmModal })));
-const DRAG_SLOP = 8;
 
 function DisplayName({ account, mode }: { account: Account | null; mode: string }) {
   const displayMod = useLazyModule(() => import('../../utils/display.js'));
@@ -31,9 +31,6 @@ export function AccountPill() {
   const [switching, setSwitching] = useState(false);
   const [removeTarget, setRemoveTarget] = useState<Account | null>(null);
   const [hovered_account_id, set_hovered_account_id] = useState<number | null>(null);
-  const ref = useRef<HTMLDivElement>(null);
-  const dragStart = useRef<{ x: number; y: number } | null>(null);
-  const suppressPillClick = useRef(false);
   const switchingRef = useRef(false);
 
   function closeDropdown() {
@@ -59,48 +56,36 @@ export function AccountPill() {
     setRemoveTarget(account);
   }, [accounts, navigate]);
 
-  useEffect(() => {
-    function onMouseDown() {
-      dragStart.current = null;
+  const setDropdownOpen = useCallback((nextOpen: boolean) => {
+    if (nextOpen) {
+      setClosing(false);
+      setOpen(true);
+    } else {
+      closeDropdown();
     }
+  }, []);
 
-    function onMouseUp(e: MouseEvent) {
-      const start = dragStart.current;
-      if (!start || e.button !== 0) return;
-      dragStart.current = null;
-      window.setTimeout(() => { suppressPillClick.current = false; }, 0);
-
-      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) <= DRAG_SLOP) return;
-      const target = e.target instanceof Element ? e.target : null;
-      const button = target?.closest<HTMLButtonElement>('.acct-switch-btn');
-      if (button && ref.current?.contains(button) && !button.disabled) {
-        const id = Number(button.dataset.accountId);
+  const {
+    menuRef: ref,
+    onTriggerMouseDown,
+    onTriggerClick,
+  } = useMouseDragMenu({
+    open: open && !closing,
+    setOpen: setDropdownOpen,
+    itemSelector: '.acct-switch-btn, .acct-remove, a[data-drag-route]',
+    onSelect: (item) => {
+      if (item.matches('.acct-switch-btn')) {
+        const id = Number(item.dataset.accountId);
         if (Number.isFinite(id)) selectAccount(id);
+      } else if (item.matches('.acct-remove')) {
+        const id = Number(item.dataset.accountId);
+        if (Number.isFinite(id)) requestRemoveAccount(id);
       } else {
-        const removeButton = target?.closest<HTMLButtonElement>('.acct-remove');
-        if (removeButton && ref.current?.contains(removeButton)) {
-          const id = Number(removeButton.dataset.accountId);
-          if (Number.isFinite(id)) requestRemoveAccount(id);
-        } else {
-          const link = target?.closest<HTMLAnchorElement>('a[data-drag-route]');
-          const route = link?.dataset.dragRoute;
-          if (link && route && ref.current?.contains(link)) {
-            closeDropdown();
-            navigate(route);
-          } else if (!target || !ref.current?.contains(target)) {
-            closeDropdown();
-          }
-        }
+        const route = item.dataset.dragRoute;
+        if (route) navigate(route);
       }
-    }
-
-    document.addEventListener('mousedown', onMouseDown, true);
-    document.addEventListener('mouseup', onMouseUp, true);
-    return () => {
-      document.removeEventListener('mousedown', onMouseDown, true);
-      document.removeEventListener('mouseup', onMouseUp, true);
-    };
-  }, [selectAccount, requestRemoveAccount, navigate]);
+    },
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -137,18 +122,8 @@ export function AccountPill() {
       <div className={`acct-dropdown ${shell_classes.acct_dropdown}`} ref={ref}>
         <button
           className={`pill clickable ${shell_classes.pill_clickable}`}
-          onMouseDown={(e) => {
-            if (e.button !== 0 || (open && !closing)) return;
-            dragStart.current = { x: e.clientX, y: e.clientY };
-            suppressPillClick.current = true;
-            setClosing(false);
-            setOpen(true);
-          }}
-          onClick={() => {
-            if (suppressPillClick.current) { suppressPillClick.current = false; return; }
-            if (open && !closing) closeDropdown();
-            else { setClosing(false); setOpen(true); }
-          }}
+          onMouseDown={onTriggerMouseDown}
+          onClick={onTriggerClick}
           aria-haspopup="menu"
           aria-expanded={open}
         >
