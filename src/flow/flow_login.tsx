@@ -261,7 +261,7 @@ export default function LoginPage({ subtask, flowToken, loading, error: taskErro
 
             <div role="separator" aria-label="or" style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '18px 0', color: 'var(--muted)' }}>
               <span aria-hidden="true" style={{ flex: 1, height: 1, background: 'var(--border)' }} />
-              <span>OR</span>
+              <span>or</span>
               <span aria-hidden="true" style={{ flex: 1, height: 1, background: 'var(--border)' }} />
             </div>
 
