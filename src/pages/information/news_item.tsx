@@ -21,7 +21,7 @@ export default function NewsItemPage() {
   return (
     <>
       <p className={`mt-0 mb-0 ${utility_classes.mt_0}`}>
-        <Link to="/i/news" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><ArrowLeftIcon /> Back to news</Link>
+        <Link to="/news" style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}><ArrowLeftIcon /> Back to news</Link>
       </p>
 
       {loading && !data ? (

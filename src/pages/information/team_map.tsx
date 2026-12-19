@@ -305,7 +305,7 @@ export default function TeamMapPage() {
 
       <div className={`team-heading-row ${lbteam_classes.team_heading_row}`}>
         <h1 className={`mt-0 ${lbteam_classes.team_heading_title} ${utility_classes.mt_0}`}>Team globe</h1>
-        <Link to="/i/team" className="btn secondary compact">Go back...</Link>
+        <Link to="/team" className="btn secondary compact">Go back...</Link>
       </div>
       {ranksSentence && (
         <p className={`mt-0 mb-0 muted ${utility_classes.muted} ${utility_classes.mt_0}`}><i>{ranksSentence}</i></p>

@@ -17,7 +17,7 @@ const PANEL_ID = 'agent-drawer-panel';
 const BODY_ID = 'agent-drawer-body';
 
 function isAgentPath(pathname: string | undefined): boolean {
-  return pathname === '/i/agent' || Boolean(pathname?.startsWith('/i/agent/'));
+  return pathname === '/account/agent' || Boolean(pathname?.startsWith('/account/agent/'));
 }
 
 export function AgentDrawer() {
@@ -177,7 +177,7 @@ export function AgentDrawer() {
                 RESET
               </button>
               <Link
-                to="/i/agent"
+                to="/account/agent"
                 className={`agent-drawer-btn ${chatBusy ? agent_drawer_classes.button_disabled : agent_drawer_classes.button}`}
                 onClick={(event) => {
                   if (chatBusy) {

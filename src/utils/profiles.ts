@@ -11,7 +11,7 @@ export function safe_http_url(value: unknown): string | undefined {
 }
 
 export function profile_path(username: string) {
-  return `/i/profile/${encodeURIComponent(username)}`;
+  return `/@${encodeURIComponent(username)}`;
 }
 
 export function country_flag_emoji(value?: string | null): string {

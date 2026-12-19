@@ -4,7 +4,7 @@ import { card_classes } from '../../styles/cards.stylex.js';
 import { button_classes } from '../../styles/buttons.stylex.js';
 import { stat_classes } from '../../styles/stats.stylex.js';
 import { useEffect, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { block_profile, discover_profiles, follow_profile, get_public_profile, pride_flags } from '../../api/profile.js';
 import type { DiscoverProfile } from '../../api/profile.js';
 import { useAuth } from '../../context/auth_ctx.tsx';
@@ -23,10 +23,9 @@ import { country_flag_emoji, profile_path, safe_http_url, section_title } from '
 import { SearchIcon, StoreIcon, UserIcon, VerifiedIcon } from '../../components/ui/icons.tsx';
 import { resolveSocialSite, SocialIcon } from '../../components/ui/social_icons.tsx';
 
-export function PublicProfilePage() {
-  const { username } = useParams();
+export function PublicProfilePage({ username }: { username: string }) {
   const { active } = useAuth();
-  return username ? <PublicProfile key={`${username}:${active?.env}:${active?.token}`} username={username} /> : null;
+  return <PublicProfile key={`${username}:${active?.env}:${active?.token}`} username={username} />;
 }
 
 export function DiscoverProfilesPage() {
@@ -182,7 +181,7 @@ function PublicProfile({ username }: { username: string }) {
           <h3 className={`mt-0 ${utility_classes.mt_0}`}>{section.title || (typeof section.config?.title === 'string' ? section.config.title : section_title(section.type))}</h3>
           {section.type === 'shop' && <div className={`row ${utility_classes.row} ${utility_classes.gap_md}`}>
             {owner && <Link className="btn secondary" to="/account/shop">Manage shop</Link>}
-            <Link className="btn secondary" to={`/i/profile/${encodeURIComponent(username)}/shop`}>View storefront</Link>
+            <Link className="btn secondary" to={`${profile_path(username)}/shop`}>View storefront</Link>
           </div>}
         </div>
         {section.type === 'updates' ? <ProfileUpdates username={username} auth={auth} owner={owner} />

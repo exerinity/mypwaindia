@@ -155,10 +155,10 @@ export function AppLayout() {
   const backgroundPathname = (location.state as { backgroundLocation?: { pathname?: string } } | null)
     ?.backgroundLocation?.pathname;
   const onCliPage = location.pathname === '/i/command' || location.pathname.startsWith('/i/command/');
-  const onAgentPage = location.pathname === '/i/agent'
-    || location.pathname.startsWith('/i/agent/')
-    || backgroundPathname === '/i/agent'
-    || Boolean(backgroundPathname?.startsWith('/i/agent/'));
+  const onAgentPage = location.pathname === '/account/agent'
+    || location.pathname.startsWith('/account/agent/')
+    || backgroundPathname === '/account/agent'
+    || Boolean(backgroundPathname?.startsWith('/account/agent/'));
   const showCliLauncher = settings.cliDrawer && !onCliPage;
   const showAgentLauncher = settings.agentDrawer && Boolean(active) && !onAgentPage;
   const drawerDockCount = Number(showCliLauncher) + Number(showAgentLauncher);
@@ -171,7 +171,7 @@ export function AppLayout() {
     };
   }, [drawerDockCount]);
 
-  const isAgentPage = location.pathname === '/i/agent';
+  const isAgentPage = location.pathname === '/account/agent';
   const isSettingsPage = location.pathname.startsWith('/settings/');
   const useConstrainedViewport = isSettingsPage || isAgentPage;
 

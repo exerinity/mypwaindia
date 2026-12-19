@@ -80,7 +80,7 @@ export default function TeamPage() {
       </Modal>
       <div className={`team-heading-row ${lbteam_classes.team_heading_row}`}>
         <h1 className={`mt-0 ${lbteam_classes.team_heading_title} ${utility_classes.mt_0}`}>Meet the team</h1>
-        <Link to="/i/team/globe" className="btn secondary compact">Open globe...</Link>
+        <Link to="/team/globe" className="btn secondary compact">Open globe...</Link>
       </div>
       <p className={`mt-0 mb-0 ${utility_classes.mt_0}`}>Get to know the people behind MyPayIndia, the future of online banking!</p>
       <p className={`mt-0 mb-0 muted ${utility_classes.muted} ${utility_classes.mt_0}`}><i>Currently our team consists of <strong>{current.length || (

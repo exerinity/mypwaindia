@@ -3,7 +3,6 @@ import { useEffect, lazy, Suspense } from 'react';
 import { useSettings } from './context/settings_ctx.tsx';
 import { CardSkeleton } from './components/shell/app_skeleton.tsx';
 import { FlowModals, isFlowModalPath } from './flow/flow_conductor.tsx';
-import { profile_path } from './utils/profiles.ts';
 
 const AppLayout = lazy(() => import('./components/shell/app_layout.tsx').then((m) => ({ default: m.AppLayout })));
 const RequireAuth = lazy(() => import('./components/shell/require_auth.tsx').then((m) => ({ default: m.RequireAuth })));
@@ -78,12 +77,11 @@ function SearchRedirect({ to }: { to: string }) {
   return <Navigate to={`${to}${search}`} replace />;
 }
 
-function ProfileRedirect() {
-  const { username, profile_handle } = useParams();
-  const { search, hash } = useLocation();
-  const profile_username = username ?? (profile_handle?.startsWith('@') ? profile_handle.slice(1) : undefined);
-  if (!profile_username) return <NotFoundPage />;
-  return <Navigate to={`${profile_path(profile_username)}${search}${hash}`} replace />;
+function ProfilePageRoute({ shop = false }: { shop?: boolean }) {
+  const { profile_handle } = useParams();
+  if (!profile_handle?.startsWith('@') || profile_handle.length === 1) return <NotFoundPage />;
+  const username = profile_handle.slice(1);
+  return shop ? <ProfileShopPage username={username} /> : <PublicProfilePage username={username} />;
 }
 
 function MerchantRedirect() {
@@ -104,8 +102,6 @@ export default function App() {
         <Route path="/pay/link" element={<PayLinkRedirect />} />
         <Route path="/login" element={<LoginRedirect />} />
 
-        <Route path="/leaderboard" element={<Navigate to="/i/leaderboard" replace />} />
-        <Route path="/team" element={<Navigate to="/i/team" replace />} />
         <Route path="/docs" element={<ExternalRedirectPage to="https://mypayindia.com/docs" />} />
         <Route path="/app" element={<Navigate to="/settings/download" replace />} />
         <Route path="/download" element={<Navigate to="/settings/download" replace />} />
@@ -118,7 +114,6 @@ export default function App() {
         <Route path="/account/transfers/new" element={<Navigate to="/account/transfer" replace />} />
         <Route path="/account/payment-links" element={<Navigate to="/account/links" replace />} />
         <Route path="/account/subscriptions" element={<Navigate to="/subscriptions" replace />} />
-        <Route path="/news" element={<Navigate to="/i/news" replace />} />
         <Route path="/auth/logout" element={<Navigate to="/logout" replace />} />
         <Route path="/logout" element={<LogoutPage />} />
         <Route path="/settings/scambait" element={<Navigate to="/i/flow/sc_tomb" replace />} />
@@ -133,16 +128,14 @@ export default function App() {
           <Route path="/" element={<HomeRedirect />} />
 
           <Route path="/dash" element={<DashboardPage />} />
-          <Route path="/i/profiles" element={<DiscoverProfilesPage />} />
-          <Route path="/i/profile/:username/shop" element={<ProfileShopPage />} />
-          <Route path="/i/profile/:username" element={<PublicProfilePage />} />
-          <Route path="/i/profiles/:username" element={<ProfileRedirect />} />
-          <Route path="/:profile_handle" element={<ProfileRedirect />} />
-          <Route path="/i/leaderboard" element={<LeaderboardPage />} />
-          <Route path="/i/team" element={<TeamPage />} />
-          <Route path="/i/team/globe" element={<TeamMapPage />} />
-          <Route path="/i/news" element={<NewsPage />} />
-          <Route path="/i/news/:slug" element={<NewsItemPage />} />
+          <Route path="/discover" element={<DiscoverProfilesPage />} />
+          <Route path="/:profile_handle/shop" element={<ProfilePageRoute shop />} />
+          <Route path="/:profile_handle" element={<ProfilePageRoute />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/team" element={<TeamPage />} />
+          <Route path="/team/globe" element={<TeamMapPage />} />
+          <Route path="/news" element={<NewsPage />} />
+          <Route path="/news/:slug" element={<NewsItemPage />} />
           <Route path="/i/release_notes" element={<ReleaseNotesPage />} />
           <Route path="/settings" element={<Navigate to="/settings/appearance" replace />} />
           <Route path="/settings/sessions" element={<Navigate to="/i/sessions" replace />} />
@@ -164,8 +157,8 @@ export default function App() {
             <Route path="/account/profile" element={<EditProfilePage />} />
             <Route path="/account/shop" element={<ManageShopPage />} />
             <Route path="/account/shop/order/:id" element={<ShopOrderPage />} />
-            <Route path="/i/agent" element={<AgentPage />} />
-            <Route path="/agent" element={<Navigate to="/i/agent" replace />} />
+            <Route path="/account/agent" element={<AgentPage />} />
+            <Route path="/agent" element={<Navigate to="/account/agent" replace />} />
             <Route path="/account/transfer" element={<TransferPage />} />
             <Route path="/account/transfer/bulk" element={<BulkTransferPage />} />
             <Route path="/account/history" element={<HistoryPage />} />

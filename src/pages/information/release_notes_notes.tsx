@@ -52,7 +52,7 @@ export const RELEASES: Release[] = [
     version: '24a',
     date: '3 Sep 2026',
     notes: [
-      <>Added icons for socials on <Link to="/i/team">the team page</Link></>
+      <>Added icons for socials on <Link to="/team">the team page</Link></>
     ]
   },
   {
@@ -68,7 +68,7 @@ export const RELEASES: Release[] = [
     importance: 2,
     date: '21 Aug 2026',
     notes: [
-      <>Added <Link to="/i/agent">MyAgentIndia</Link></>
+      <>Added <Link to="/account/agent">MyAgentIndia</Link></>
     ]
   },
   {
@@ -99,7 +99,7 @@ export const RELEASES: Release[] = [
     version: '21a',
     date: '2 Aug 2026',
     notes: [
-      <>Added <Link to="/i/news">news page</Link></>
+      <>Added <Link to="/news">news page</Link></>
     ]
   },
   {
@@ -156,14 +156,14 @@ export const RELEASES: Release[] = [
     version: '17',
     date: '12 Jul 2026',
     notes: [
-      <>Added <Link to="/i/team/globe">team globe</Link></>
+      <>Added <Link to="/team/globe">team globe</Link></>
     ]
   },
   {
     version: '16b',
     date: '9 Jul 2026',
     notes: [
-      <>The <Link to="/i/team">team page</Link> has been updated to show more stuff</>,
+      <>The <Link to="/team">team page</Link> has been updated to show more stuff</>,
     ],
     subnotes: [
       'css adjustments blah blah'
@@ -270,7 +270,7 @@ export const RELEASES: Release[] = [
     notes: [
       { h3: 'Happy Pride month!', },
       <>The Button has moved to <Link to="/iotm/button">/iotm/button</Link> (old link still redirects)</>,
-      <>The <Link to="/i/leaderboard">leaderboard</Link> now auto-refreshes every 10 seconds with a counting-up animation on balances, and a pause/refresh now control</>,
+      <>The <Link to="/leaderboard">leaderboard</Link> now auto-refreshes every 10 seconds with a counting-up animation on balances, and a pause/refresh now control</>,
       'The clickerboard on the Button page also auto-refreshes every 10 seconds with the same animation',
       'Added a dismissable "Did you know?" hint on the dashboard about mypayindia.sbs path mapping',
       'Added more redirects: /accountservices/paymentlinks, /accountservices/logout, /accountservices/trans?id=X (deeplinks to a transaction)',
@@ -335,7 +335,7 @@ export const RELEASES: Release[] = [
     date: '18 May 2026',
     disclaimer: 'This was mostly a behind the scenes update. In spite of that, here are the major changes:',
     notes: [
-      <>Added some really wacky animations and shit that I'll probably remove later; to some buttons, modals, <Link to="/i/team">the team page</Link>, and the account switcher dropdown</>,
+      <>Added some really wacky animations and shit that I'll probably remove later; to some buttons, modals, <Link to="/team">the team page</Link>, and the account switcher dropdown</>,
       <>Added a <Link to="/settings/scambait">discrete scambait mode page</Link></>,
       <>Added a <Link to="/account/restrictions">discrete restrictions page</Link></>,
       'Added many redirects to mirror the main website, so for example, visiting /accountservices/dashboard (from the main website) will take you to the dashboard (backward compatibility or whateverrr)',

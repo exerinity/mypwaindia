@@ -40,7 +40,7 @@ export default function NewsPage() {
         items.map((item) => (
           <div key={item.guid || item.link} className={`card mb-2 ${card_classes.card} ${utility_classes.mb_2}`}>
             <div className={`row spread ${utility_classes.spread} ${utility_classes.row}`} style={{ alignItems: 'baseline', gap: 8 }}>
-              <Link to={`/i/news/${slugify(item.title)}`} className={`news-headline-link ${news_classes.headline_link}`}>
+              <Link to={`/news/${slugify(item.title)}`} className={`news-headline-link ${news_classes.headline_link}`}>
                 <h2 className={news_classes.headline_title} style={{ margin: 0 }}>{item.title}</h2>
               </Link>
               {item.pubDate && <span className={`muted ${utility_classes.muted}`} style={{ fontSize: '0.85rem', whiteSpace: 'nowrap' }}>{formatNewsDate(item.pubDate)}</span>}

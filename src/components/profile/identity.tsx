@@ -27,25 +27,13 @@ export function ProfileIdentity({ profile, username, followers, member_age, on_a
 }) {
   const avatar_url = safe_http_url(profile.avatar_url);
   const banner_url = safe_http_url(profile.banner_url);
-  const avatar_flag = pride_flags.find((flag) => flag === profile.avatar_flag);
-  const accessory = avatar_accessories.find((value) => value === profile.avatar_accessory);
   const country = profile.country?.toUpperCase();
   const follower_count = followers ?? profile.followers;
   const country_flag = country_flag_emoji(country);
   const rating_tip = profile.seller_rating ? `${profile.seller_rating.average.toFixed(1)} stars out of 5 from ${profile.seller_rating.count} purchases` : '';
   return <>
     {banner_url && <img className={`profile_banner ${profile_classes.banner}`} src={banner_url} alt="Profile banner" />}
-    {avatar_url && <div className={`profile_avatar_frame ${banner_url ? profile_classes.avatar_frame_with_banner : profile_classes.avatar_frame}`} style={!banner_url && accessory ? { marginTop: 12 } : undefined}>
-      {accessory && <svg className={`profile_avatar_accessory ${profile_classes.avatar_accessory}`} viewBox="0 0 100 100" aria-label={accessory.replace(/_/g, ' ')} role="img"
-        style={{ '--ear-fur': accessories[accessory], '--ear-inner': '#e8a3b8' } as React.CSSProperties}>
-        <path d="M4 40 L14 3 Q16 -1 19 2 L46 28 Z" fill="var(--ear-fur)" />
-        <path d="M13 34 L18 13 L34 29 Z" fill="var(--ear-inner)" />
-        <path d="M96 40 L86 3 Q84 -1 81 2 L54 28 Z" fill="var(--ear-fur)" />
-        <path d="M87 34 L82 13 L66 29 Z" fill="var(--ear-inner)" />
-      </svg>}
-      {avatar_flag && <span className={`pride-flag pride-flag--${avatar_flag} ${pride_flag_class(avatar_flag)} profile_avatar_flag ${lbteam_classes.pride_flag_avatar}`} aria-hidden="true" />}
-      <img className={`profile_avatar ${profile_classes.avatar}`} src={avatar_url} alt={`@${username}'s avatar`} style={{ ...(avatar_flag ? { padding: 6 } : {}), ...(on_avatar_click ? { cursor: 'pointer' } : {}) }} onClick={on_avatar_click ? () => on_avatar_click(avatar_url) : undefined} />
-    </div>}
+    {avatar_url && <ProfileAvatar profile={profile} username={username} size={128} with_banner={Boolean(banner_url)} on_avatar_click={on_avatar_click} />}
     <div className={`row mt-1 ${utility_classes.row} ${utility_classes.mt_1}`}>
       <h1 className={`mt-0 ${utility_classes.mt_0}`} style={{ marginBottom: 0 }}>@{profile.username ?? username}</h1>
       {profile.verified && <HoverTip tip="Verified"><span className={`row ${utility_classes.row}`} role="img" aria-label="Verified">
@@ -70,6 +58,26 @@ export function ProfileIdentity({ profile, username, followers, member_age, on_a
     {profile.status && <ProfileStatusLine status={profile.status} />}
     {!!profile.badges?.length && <div className={`row mt-1 ${utility_classes.row} ${utility_classes.mt_1}`}>{profile.badges.map((badge) => <span className={`pill profile_badge ${shell_classes.pill_profile_badge}`} key={badge}>{badge}</span>)}</div>}
   </>;
+}
+
+export function ProfileAvatar({ profile, username, size, with_banner = false, on_avatar_click }: {
+  profile: Profile; username: string; size: number; with_banner?: boolean; on_avatar_click?: (avatar_url: string) => void;
+}) {
+  const avatar_url = safe_http_url(profile.avatar_url);
+  const avatar_flag = pride_flags.find((flag) => flag === profile.avatar_flag);
+  const accessory = avatar_accessories.find((value) => value === profile.avatar_accessory);
+  if (!avatar_url) return null;
+  return <div className={`profile_avatar_frame ${with_banner ? profile_classes.avatar_frame_with_banner : profile_classes.avatar_frame}`} style={{ width: size, height: size, borderRadius: 24 * size / 128, ...(!with_banner && accessory ? { marginTop: 12 * size / 128 } : {}) }}>
+    {accessory && <svg className={`profile_avatar_accessory ${profile_classes.avatar_accessory}`} viewBox="0 0 100 100" aria-label={accessory.replace(/_/g, ' ')} role="img"
+      style={{ '--ear-fur': accessories[accessory], '--ear-inner': '#e8a3b8' } as React.CSSProperties}>
+      <path d="M4 40 L14 3 Q16 -1 19 2 L46 28 Z" fill="var(--ear-fur)" />
+      <path d="M13 34 L18 13 L34 29 Z" fill="var(--ear-inner)" />
+      <path d="M96 40 L86 3 Q84 -1 81 2 L54 28 Z" fill="var(--ear-fur)" />
+      <path d="M87 34 L82 13 L66 29 Z" fill="var(--ear-inner)" />
+    </svg>}
+    {avatar_flag && <span className={`pride-flag pride-flag--${avatar_flag} ${pride_flag_class(avatar_flag)} profile_avatar_flag ${lbteam_classes.pride_flag_avatar}`} aria-hidden="true" />}
+    <img className={`profile_avatar ${profile_classes.avatar}`} src={avatar_url} alt={`@${username}'s avatar`} style={{ width: size, height: size, ...(avatar_flag ? { padding: 6 * size / 128 } : {}), ...(on_avatar_click ? { cursor: 'pointer' } : {}) }} onClick={on_avatar_click ? () => on_avatar_click(avatar_url) : undefined} />
+  </div>;
 }
 
 function ProfileStatusLine({ status }: { status: ProfileStatus }) {

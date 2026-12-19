@@ -51,7 +51,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: '/dash', label: 'Dashboard', loggedOutLabel: 'Welcome', end: true, icon: DashboardIcon },
       { to: '/account', label: 'Account info', icon: UserIcon, requireAuth: true },
-      { to: '/i/agent', label: 'Agent', icon: AgentIcon, requireAuth: true },
+      { to: '/account/agent', label: 'Agent', icon: AgentIcon, requireAuth: true },
       { to: '/account/transfer', label: 'Transfer funds', icon: TransferIcon, requireAuth: true },
       { to: '/account/history', label: 'Transaction history', icon: HistoryIcon, requireAuth: true },
       { to: '/account/links', label: 'Payment links', icon: LinkIcon, requireAuth: true },
@@ -65,16 +65,16 @@ const NAV_GROUPS: NavGroup[] = [
       { label: 'My profile', icon: UserIcon, requireAuth: true, own_profile: true },
       { to: '/account/profile', label: 'Edit profile', icon: ProfilesIcon, requireAuth: true },
       { to: '/account/shop', label: 'Shop and purchases', icon: StoreIcon, requireAuth: true },
-      { to: '/i/profiles', label: 'Discover', icon: ProfilesIcon },
+      { to: '/discover', label: 'Discover', icon: ProfilesIcon },
     ],
   },
   {
     title: 'Meta',
     loggedOutTitle: 'MyPayIndia',
     items: [
-      { to: '/i/leaderboard', label: 'Leaderboard', icon: LeaderboardIcon },
-      { to: '/i/team', label: 'Meet the team', icon: TeamIcon },
-      { to: '/i/news', label: 'News', icon: NewspaperIcon },
+      { to: '/leaderboard', label: 'Leaderboard', icon: LeaderboardIcon },
+      { to: '/team', label: 'Meet the team', icon: TeamIcon },
+      { to: '/news', label: 'News', icon: NewspaperIcon },
       { to: '/i/release_notes', label: 'Release notes', icon: NotesIcon },
       { href: 'https://mypayindia.com/', label: 'MyPayIndia.com', icon: LinkIcon, external: true },
     ],
@@ -102,6 +102,11 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
   const settings_layout = location.pathname.startsWith('/settings/');
   const { active } = useAuth();
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set(storageGet<string[]>(KEYS.SIDEBAR_COLLAPSED, [])));
+  const active_target = NAV_GROUPS.flatMap((group) => group.items)
+    .filter((item) => (!item.requireAuth || active) && (!item.loggedOutOnly || !active) && item.to)
+    .map((item) => item.own_profile && active ? profile_path(active.username) : item.to!)
+    .filter((target) => location.pathname === target || location.pathname.startsWith(`${target}/`))
+    .sort((a, b) => b.length - a.length)[0];
 
   function toggleGroup(title: string) {
     setCollapsed((prev) => {
@@ -193,8 +198,8 @@ export function Sidebar({ open, onClose }: { open: boolean; onClose: () => void 
                       to={target}
                       end={item.end}
                       onClick={onClose}
-                      className={({ isActive }) => {
-                        if (!isActive) return layout_classes.link;
+                      className={() => {
+                        if (target !== active_target) return layout_classes.link;
                         return location.pathname === target ? `active ${layout_classes.link_active}` : `active active-parent ${layout_classes.link_active_parent}`;
                       }}
                     >

@@ -8,7 +8,7 @@ const DEVELOPERS = [
   {
     name: 'exerinity',
     url: 'https://exerinity.com',
-    subtext: <><Link to="/i/team?highlight=exerinity">(view on team)</Link></>
+    subtext: <><Link to="/team?highlight=exerinity">(view on team)</Link></>
   },
 ];
 
@@ -16,27 +16,27 @@ const THX = [
   {
     name: 'tiago',
     url: 'https://tiago.zip',
-    idea: <>Helping out with the original PWA (redesigning it), implementing the splash screen & account switcher (on the original) <Link to="/i/team?highlight=Tiago">(view on team)</Link></>
+    idea: <>Helping out with the original PWA (redesigning it), implementing the splash screen & account switcher (on the original) <Link to="/team?highlight=Tiago">(view on team)</Link></>
   },
   {
     name: 'IBM_PC',
     url: 'https://ibmpc.gr',
-    idea: <>Wrote the CSS for <Link to="/iotm/button">the button</Link> on <a href="https://mypayindia.com/iotm/button/" target="_blank">the main site</a> that I "borrowed" <Link to="/i/team?highlight=IBM_PC">(view on team)</Link></>
+    idea: <>Wrote the CSS for <Link to="/iotm/button">the button</Link> on <a href="https://mypayindia.com/iotm/button/" target="_blank">the main site</a> that I "borrowed" <Link to="/team?highlight=IBM_PC">(view on team)</Link></>
   },
   {
     name: 'timi2506',
     url: 'https://github.com/timi2506',
-    idea: <>Provided instructions for <Link to="/i/how_pwa">installing as a PWA</Link> for Mac and iOS because I don't have a Mac <Link to="/i/team?highlight=timi2506">(view on team)</Link></>
+    idea: <>Provided instructions for <Link to="/i/how_pwa">installing as a PWA</Link> for Mac and iOS because I don't have a Mac <Link to="/team?highlight=timi2506">(view on team)</Link></>
   },
   {
     name: 'Mystically',
     url: 'https://mystically.dev',
-    idea: <>Scambait mode ideas and influence <Link to="/i/team?highlight=Mystically">(view on team)</Link></>
+    idea: <>Scambait mode ideas and influence <Link to="/team?highlight=Mystically">(view on team)</Link></>
   },
   {
     name: 'Razelz',
     url: 'https://razelz.org',
-    idea: <>More scambait mode ideas <Link to="/i/team?highlight=Razelz">(view on team)</Link></>
+    idea: <>More scambait mode ideas <Link to="/team?highlight=Razelz">(view on team)</Link></>
   },
 ];
 

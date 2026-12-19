@@ -14,10 +14,15 @@ import { useSettings, useCurrency, HOME_PAGE_OPTIONS } from '../../context/setti
 import { useGlobalData } from '../../context/global_data_ctx.tsx';
 import { listTransactions } from '../../api/transactions.js';
 import { listLinks } from '../../api/links.js';
+import { get_public_profile } from '../../api/profile.js';
 import { CloseIcon, BulbIcon } from '../../components/ui/icons.tsx';
 import { Skeleton, ErrorBox } from '../../components/ui/status.tsx';
 import { useLazyModule } from '../../hooks/lazy_module.ts';
 import { hideGet, hideSet } from '../../utils/storage.ts';
+import { use_profile_resource } from '../../hooks/profile_resource.ts';
+import { VerifiedIcon } from '../../components/ui/icons.tsx';
+import { profile_path } from '../../utils/profiles.ts';
+import { ProfileAvatar } from '../../components/profile/identity.tsx';
 import type { Account } from '../../context/auth_ctx.tsx';
 
 const TransactionTable = lazy(() => import('../../components/data/tx_table.tsx').then((m) => ({ default: m.TransactionTable })));
@@ -38,6 +43,7 @@ export default function DashboardPage() {
   const format = useCurrency();
   const refresh = settings.autoRefresh;
   const { userInfo, userInfoLoading, refetchUserInfo } = useGlobalData();
+  const profile = use_profile_resource(() => get_public_profile(active?.username ?? ''), `${active?.username}:${active?.env}:${active?.token}`);
 
   type TxList = { transactions: import('../../components/data/tx_table.tsx').Transaction[] };
   type LinkList = { links: { id: number; status: string }[] };
@@ -92,7 +98,7 @@ export default function DashboardPage() {
         <h1 className={`mt-0 ${utility_classes.mt_0}`}>Welcome to the MyPayIndia PWA</h1>
         <p className={`mt-0 mb-0 ${utility_classes.mt_0}`}>You've reached the MyPayIndia PWA, "MyPWAIndia". This is the <a href="https://mypayindia.com/app" target="_blank" rel="noopener noreferrer">official</a>, albeit alternative, responsive web app for MyPayIndia.<br /><br />
           You can navigate some of the app logged out, but for the best experience, please <Link to="/i/flow/login" state={{ backgroundLocation: location }}>log in</Link>.
-          If you don't have an account, you can <a href="https://mypayindia.com/auth/register" target="_blank" rel="noopener noreferrer">register on the main site</a> and then log in here. Feel free to explore the app in the interim, like <Link to="/i/profiles">some profiles</Link>, <Link to="/i/leaderboard">the leaderboard</Link>, or try out <Link to="/i/command">MyCLiIndia</Link>!<br /><br />Thanks, and have fun!</p>
+          If you don't have an account, you can <a href="https://mypayindia.com/auth/register" target="_blank" rel="noopener noreferrer">register on the main site</a> and then log in here. Feel free to explore the app in the interim, like <Link to="/discover">some profiles</Link>, <Link to="/leaderboard">the leaderboard</Link>, or try out <Link to="/i/command">MyCLiIndia</Link>!<br /><br />Thanks, and have fun!</p>
         <div className={`alert alert-info mb-2 ${alert_classes.info} ${utility_classes.mb_2}`} style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
           <span style={{ flexShrink: 0, marginTop: 2, display: 'flex' }}><BulbIcon /></span>
           <span style={{ flex: 1 }}>
@@ -112,7 +118,13 @@ export default function DashboardPage() {
   const linksLoading = linksQ.loading && !linksQ.data;
   return (
     <Suspense fallback={<ContentSkeleton />}>
-      <h1 className={`mt-0 ${utility_classes.mt_0}`}>Welcome back, <DisplayName account={active} mode={settings.displayName} />!</h1>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 16 }}>
+        {profile.data?.avatar_url && <Link to={profile_path(active.username)} aria-label={`View @${active.username}'s profile`} style={{ display: 'block', width: 64, height: 64, flexShrink: 0 }}><ProfileAvatar profile={profile.data} username={active.username} size={64} /></Link>}
+        <div>
+          <span className={stat_classes.sub}>Welcome back,</span>
+          <h1 className={`mt-0 ${utility_classes.mt_0}`} style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Link to={profile_path(active.username)}>@{active.username}!</Link>{profile.data?.verified && <VerifiedIcon size={20} />}</h1>
+        </div>
+      </div>
 
       <div className={`grid cols-3 mb-2 ${card_classes.grid_three} ${utility_classes.mb_2}`}>
         <div className={`card ${stat_classes.card} ${card_classes.card}`}>
